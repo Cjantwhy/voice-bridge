@@ -1,0 +1,458 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5D3C2A596B37D5FA3985F8B5 /* VoiceBridgeMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2728906415331D4A47789EDF /* VoiceBridgeMacApp.swift */; };
+		CD9587496575F6171A0DDF41 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95809632D17EC03A54F9621F /* AppState.swift */; };
+		BFB101D6177574756EB54A5C /* CoreAudioSinkWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E66556BAA85B52643F3941 /* CoreAudioSinkWriter.swift */; };
+		B10B588E02B081FC86EE5807 /* DriverManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 250A3322C01EC9BF7EB1B2B8 /* DriverManager.swift */; };
+		B96FB451BDC2DA4D0D53EDEC /* USBMuxClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74700537910565F787E54827 /* USBMuxClient.swift */; };
+		F49EA4D1A987DE607FDA4205 /* WiFiAudioServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28E6CD96DB93EF2DA7749EA1 /* WiFiAudioServer.swift */; };
+		9CF706C9CEA3D8BEEC2F5B0E /* BridgeConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E6D157F6B3008172427F66 /* BridgeConnectionManager.swift */; };
+		555A419E5D55752D11B9DDC5 /* LevelMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678782AF6A41D698593DD05D /* LevelMeterView.swift */; };
+		BADAE049A05F310690E542E9 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E454A507C2A98A23B5E6DB1 /* MenuBarPopoverView.swift */; };
+		17691A40479F24B3A6BA38F0 /* VoiceBridgeiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97E9E053AFE60A275F5C8AB9 /* VoiceBridgeiOSApp.swift */; };
+		349D50B3A975D08F4DC5BF56 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5731999DD70F272E80C9934F /* AppState.swift */; };
+		F5F452F3115B23E16A38DB0D /* AudioCaptureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20EF02B0E8F61667C8E5D479 /* AudioCaptureEngine.swift */; };
+		CDE0722012819C036D8CDABA /* USBServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028A1E641D84B8AD2667F073 /* USBServer.swift */; };
+		06EA0A12EC18DC61C043C610 /* WiFiClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3290EB0D9946A80BCC4C5A /* WiFiClient.swift */; };
+		2241A80363E43D1EA8C895E1 /* iOSTransportManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422CC56D763EAB87D43A6BC7 /* iOSTransportManager.swift */; };
+		9210687BEA61554682A61B9A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 784135B30E8D6B774A6419B7 /* ContentView.swift */; };
+		3D3B7CEC6157BC382D7F55FD /* VoiceBridgeShared in Frameworks */ = {isa = PBXBuildFile; productRef = DE65325CE057478B97BD458D /* VoiceBridgeShared */; };
+		6B2C3EADB7CE84961BFC61D7 /* VoiceBridgeShared in Frameworks */ = {isa = PBXBuildFile; productRef = A783B41BD686E3C51AB01197 /* VoiceBridgeShared */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		05AF44820469D6A5F714535F /* VoiceBridgeMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceBridgeMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3CAF6B70679465BCA9418B78 /* VoiceBridgeiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceBridgeiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		496F3331E092B7E644CD3350 /* VoiceBridgeShared */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = VoiceBridgeShared; path = Packages/VoiceBridgeShared; sourceTree = "<group>"; };
+		2728906415331D4A47789EDF /* VoiceBridgeMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VoiceBridgeMacApp.swift; path = "MacApp/VoiceBridgeMacApp.swift"; sourceTree = "<group>"; };
+		95809632D17EC03A54F9621F /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppState.swift; path = "MacApp/AppState.swift"; sourceTree = "<group>"; };
+		C3E66556BAA85B52643F3941 /* CoreAudioSinkWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CoreAudioSinkWriter.swift; path = "MacApp/Audio/CoreAudioSinkWriter.swift"; sourceTree = "<group>"; };
+		250A3322C01EC9BF7EB1B2B8 /* DriverManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DriverManager.swift; path = "MacApp/Audio/DriverManager.swift"; sourceTree = "<group>"; };
+		74700537910565F787E54827 /* USBMuxClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = USBMuxClient.swift; path = "MacApp/Network/USBMuxClient.swift"; sourceTree = "<group>"; };
+		28E6CD96DB93EF2DA7749EA1 /* WiFiAudioServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WiFiAudioServer.swift; path = "MacApp/Network/WiFiAudioServer.swift"; sourceTree = "<group>"; };
+		57E6D157F6B3008172427F66 /* BridgeConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BridgeConnectionManager.swift; path = "MacApp/Network/BridgeConnectionManager.swift"; sourceTree = "<group>"; };
+		678782AF6A41D698593DD05D /* LevelMeterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LevelMeterView.swift; path = "MacApp/Views/LevelMeterView.swift"; sourceTree = "<group>"; };
+		0E454A507C2A98A23B5E6DB1 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MenuBarPopoverView.swift; path = "MacApp/Views/MenuBarPopoverView.swift"; sourceTree = "<group>"; };
+		3297632232687EE2CD5593A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "MacApp/Info.plist"; sourceTree = "<group>"; };
+		F2965A9A9A519142A21A8591 /* VoiceBridgeMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = VoiceBridgeMac.entitlements; path = "MacApp/VoiceBridgeMac.entitlements"; sourceTree = "<group>"; };
+		97E9E053AFE60A275F5C8AB9 /* VoiceBridgeiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VoiceBridgeiOSApp.swift; path = "iOSApp/VoiceBridgeiOSApp.swift"; sourceTree = "<group>"; };
+		5731999DD70F272E80C9934F /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppState.swift; path = "iOSApp/AppState.swift"; sourceTree = "<group>"; };
+		20EF02B0E8F61667C8E5D479 /* AudioCaptureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AudioCaptureEngine.swift; path = "iOSApp/Audio/AudioCaptureEngine.swift"; sourceTree = "<group>"; };
+		028A1E641D84B8AD2667F073 /* USBServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = USBServer.swift; path = "iOSApp/Network/USBServer.swift"; sourceTree = "<group>"; };
+		CA3290EB0D9946A80BCC4C5A /* WiFiClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WiFiClient.swift; path = "iOSApp/Network/WiFiClient.swift"; sourceTree = "<group>"; };
+		422CC56D763EAB87D43A6BC7 /* iOSTransportManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = iOSTransportManager.swift; path = "iOSApp/Network/iOSTransportManager.swift"; sourceTree = "<group>"; };
+		784135B30E8D6B774A6419B7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = "iOSApp/Views/ContentView.swift"; sourceTree = "<group>"; };
+		392F5AA5CF60DD025767F783 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "iOSApp/Info.plist"; sourceTree = "<group>"; };
+		9B0B932F6A80701DA47A11C2 /* VoiceBridgeDriver.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = VoiceBridgeDriver.c; path = "Driver/VoiceBridgeDriver.c"; sourceTree = "<group>"; };
+		8543C5E6A1984B0F4F57B364 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = "Driver/Info.plist"; sourceTree = "<group>"; };
+		2FBAED0778F4427EB6D19A4E /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = "Config/Base.xcconfig"; sourceTree = "<group>"; };
+		7AE843B94410033906193C34 /* Local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; name = Local.xcconfig.example; path = "Config/Local.xcconfig.example"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5252F009321C954AEEE141B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D3B7CEC6157BC382D7F55FD /* VoiceBridgeShared in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C76AF2463BF5578E10FE13BB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B2C3EADB7CE84961BFC61D7 /* VoiceBridgeShared in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E50290A24C49A459B43487C5 = {
+			isa = PBXGroup;
+			children = (
+				2803D6D4EA6BD27F76C50187 /* MacApp */,
+				6BE511F0A23D3058E3EAA2F5 /* iOSApp */,
+				FDDE769C1A40872F37145934 /* Driver */,
+				8C3CAE929B92155BEC14CDAB /* Config */,
+				4CE690657CAF267EC4C37FC5 /* Packages */,
+				328EC33DF3954DC9B83FA285 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2803D6D4EA6BD27F76C50187 /* MacApp */ = {
+			isa = PBXGroup;
+			children = (
+				2728906415331D4A47789EDF /* VoiceBridgeMacApp.swift */,
+				95809632D17EC03A54F9621F /* AppState.swift */,
+				C3E66556BAA85B52643F3941 /* CoreAudioSinkWriter.swift */,
+				250A3322C01EC9BF7EB1B2B8 /* DriverManager.swift */,
+				74700537910565F787E54827 /* USBMuxClient.swift */,
+				28E6CD96DB93EF2DA7749EA1 /* WiFiAudioServer.swift */,
+				57E6D157F6B3008172427F66 /* BridgeConnectionManager.swift */,
+				678782AF6A41D698593DD05D /* LevelMeterView.swift */,
+				0E454A507C2A98A23B5E6DB1 /* MenuBarPopoverView.swift */,
+				3297632232687EE2CD5593A6 /* Info.plist */,
+				F2965A9A9A519142A21A8591 /* VoiceBridgeMac.entitlements */,
+			);
+			name = MacApp;
+			sourceTree = "<group>";
+		};
+		6BE511F0A23D3058E3EAA2F5 /* iOSApp */ = {
+			isa = PBXGroup;
+			children = (
+				97E9E053AFE60A275F5C8AB9 /* VoiceBridgeiOSApp.swift */,
+				5731999DD70F272E80C9934F /* AppState.swift */,
+				20EF02B0E8F61667C8E5D479 /* AudioCaptureEngine.swift */,
+				028A1E641D84B8AD2667F073 /* USBServer.swift */,
+				CA3290EB0D9946A80BCC4C5A /* WiFiClient.swift */,
+				422CC56D763EAB87D43A6BC7 /* iOSTransportManager.swift */,
+				784135B30E8D6B774A6419B7 /* ContentView.swift */,
+				392F5AA5CF60DD025767F783 /* Info.plist */,
+			);
+			name = iOSApp;
+			sourceTree = "<group>";
+		};
+		FDDE769C1A40872F37145934 /* Driver */ = {
+			isa = PBXGroup;
+			children = (
+				9B0B932F6A80701DA47A11C2 /* VoiceBridgeDriver.c */,
+				8543C5E6A1984B0F4F57B364 /* Info.plist */,
+			);
+			name = Driver;
+			sourceTree = "<group>";
+		};
+		8C3CAE929B92155BEC14CDAB /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				2FBAED0778F4427EB6D19A4E /* Base.xcconfig */,
+				7AE843B94410033906193C34 /* Local.xcconfig.example */,
+			);
+			name = Config;
+			sourceTree = "<group>";
+		};
+		4CE690657CAF267EC4C37FC5 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				496F3331E092B7E644CD3350 /* VoiceBridgeShared */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		328EC33DF3954DC9B83FA285 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				05AF44820469D6A5F714535F /* VoiceBridgeMac.app */,
+				3CAF6B70679465BCA9418B78 /* VoiceBridgeiOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CA89A484BCBA566AA1A41918 /* VoiceBridgeMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A54C7C30320BEFE52E0E0D83 /* Build configuration list for PBXNativeTarget "VoiceBridgeMac" */;
+			buildPhases = (
+				EFF2C829D8F4C95C72D28E69 /* Sources */,
+				5252F009321C954AEEE141B2 /* Frameworks */,
+				92227B6964EB83A91E89EE5E /* Resources */,
+				B0E0938E991BF7B171743AD3 /* Build and Bundle VoiceBridgeDriver */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = VoiceBridgeMac;
+			packageProductDependencies = (
+				DE65325CE057478B97BD458D /* VoiceBridgeShared */,
+			);
+			productName = VoiceBridgeMac;
+			productReference = 05AF44820469D6A5F714535F /* VoiceBridgeMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		2E93F186DF6F72C96AB7037D /* VoiceBridgeiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2DBED780D2C0A9D7E8D721E4 /* Build configuration list for PBXNativeTarget "VoiceBridgeiOS" */;
+			buildPhases = (
+				EAE9766747CFD9B2E71D4F11 /* Sources */,
+				C76AF2463BF5578E10FE13BB /* Frameworks */,
+				8E86F061F13D95E2AB87F9A6 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = VoiceBridgeiOS;
+			packageProductDependencies = (
+				A783B41BD686E3C51AB01197 /* VoiceBridgeShared */,
+			);
+			productName = VoiceBridgeiOS;
+			productReference = 3CAF6B70679465BCA9418B78 /* VoiceBridgeiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 550FEBBE252641242DA80FDE /* Build configuration list for PBXProject "VoiceBridge" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = E50290A24C49A459B43487C5;
+			packageReferences = (
+				AA641CA210FCFD31CEC3FE61 /* XCLocalSwiftPackageReference "Packages/VoiceBridgeShared" */,
+			);
+			productRefGroup = 328EC33DF3954DC9B83FA285 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CA89A484BCBA566AA1A41918 /* VoiceBridgeMac */,
+				2E93F186DF6F72C96AB7037D /* VoiceBridgeiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		92227B6964EB83A91E89EE5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8E86F061F13D95E2AB87F9A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B0E0938E991BF7B171743AD3 /* Build and Bundle VoiceBridgeDriver */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputFileListPaths = ();
+			inputPaths = ();
+			name = "Build and Bundle VoiceBridgeDriver";
+			outputFileListPaths = ();
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"${SRCROOT}/Scripts/build-driver.sh\"\nmkdir -p \"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\nrm -rf \"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/VoiceBridgeDriver.driver\"\ncp -R \"${SRCROOT}/build/VoiceBridgeDriver.driver\" \"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/VoiceBridgeDriver.driver\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EFF2C829D8F4C95C72D28E69 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D3C2A596B37D5FA3985F8B5 /* VoiceBridgeMacApp.swift in Sources */,
+				CD9587496575F6171A0DDF41 /* AppState.swift in Sources */,
+				BFB101D6177574756EB54A5C /* CoreAudioSinkWriter.swift in Sources */,
+				B10B588E02B081FC86EE5807 /* DriverManager.swift in Sources */,
+				B96FB451BDC2DA4D0D53EDEC /* USBMuxClient.swift in Sources */,
+				F49EA4D1A987DE607FDA4205 /* WiFiAudioServer.swift in Sources */,
+				9CF706C9CEA3D8BEEC2F5B0E /* BridgeConnectionManager.swift in Sources */,
+				555A419E5D55752D11B9DDC5 /* LevelMeterView.swift in Sources */,
+				BADAE049A05F310690E542E9 /* MenuBarPopoverView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAE9766747CFD9B2E71D4F11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17691A40479F24B3A6BA38F0 /* VoiceBridgeiOSApp.swift in Sources */,
+				349D50B3A975D08F4DC5BF56 /* AppState.swift in Sources */,
+				F5F452F3115B23E16A38DB0D /* AudioCaptureEngine.swift in Sources */,
+				CDE0722012819C036D8CDABA /* USBServer.swift in Sources */,
+				06EA0A12EC18DC61C043C610 /* WiFiClient.swift in Sources */,
+				2241A80363E43D1EA8C895E1 /* iOSTransportManager.swift in Sources */,
+				9210687BEA61554682A61B9A /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D08DD63EED508AD30D0CB0B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				SWIFT_VERSION = 5.0;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		811CB99F7A296F7846C18A7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		FCEC940375E41513E5F12B9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2FBAED0778F4427EB6D19A4E /* Base.xcconfig */;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = MacApp/VoiceBridgeMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(VOICEBRIDGE_TEAM_ID)";
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MacApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VOICEBRIDGE_BUNDLE_PREFIX).mac";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1109CF6EAE1A139E1319B4A7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2FBAED0778F4427EB6D19A4E /* Base.xcconfig */;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGN_ENTITLEMENTS = MacApp/VoiceBridgeMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(VOICEBRIDGE_TEAM_ID)";
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MacApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks");
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VOICEBRIDGE_BUNDLE_PREFIX).mac";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C71788DF4F81C9137989F291 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2FBAED0778F4427EB6D19A4E /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(VOICEBRIDGE_TEAM_ID)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VOICEBRIDGE_BUNDLE_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1614696E664D13E2EAB2EFEC /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2FBAED0778F4427EB6D19A4E /* Base.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(VOICEBRIDGE_TEAM_ID)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iOSApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(VOICEBRIDGE_BUNDLE_PREFIX).ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		550FEBBE252641242DA80FDE /* Build configuration list for PBXProject "VoiceBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D08DD63EED508AD30D0CB0B4 /* Debug */,
+				811CB99F7A296F7846C18A7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A54C7C30320BEFE52E0E0D83 /* Build configuration list for PBXNativeTarget "VoiceBridgeMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FCEC940375E41513E5F12B9E /* Debug */,
+				1109CF6EAE1A139E1319B4A7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2DBED780D2C0A9D7E8D721E4 /* Build configuration list for PBXNativeTarget "VoiceBridgeiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C71788DF4F81C9137989F291 /* Debug */,
+				1614696E664D13E2EAB2EFEC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AA641CA210FCFD31CEC3FE61 /* XCLocalSwiftPackageReference "Packages/VoiceBridgeShared" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Packages/VoiceBridgeShared";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DE65325CE057478B97BD458D /* VoiceBridgeShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VoiceBridgeShared;
+		};
+		A783B41BD686E3C51AB01197 /* VoiceBridgeShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = VoiceBridgeShared;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}

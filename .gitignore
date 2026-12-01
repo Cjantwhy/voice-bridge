@@ -1,0 +1,19 @@
+# Build outputs & caches
+build/
+.build/
+DerivedData/
+.swiftpm/
+Packages/VoiceBridgeShared/.build/
+Packages/VoiceBridgeShared/.swiftpm/
+
+# Local signing config (contains personal Apple Team ID & bundle prefix)
+Config/Local.xcconfig
+
+# Xcode user-specific state
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.moved-aside
+
+# macOS metadata
+.DS_Store

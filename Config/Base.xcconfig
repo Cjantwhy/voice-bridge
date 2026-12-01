@@ -1,0 +1,3 @@
+VOICEBRIDGE_TEAM_ID =
+VOICEBRIDGE_BUNDLE_PREFIX = com.example.voicebridge
+#include? "Local.xcconfig"
