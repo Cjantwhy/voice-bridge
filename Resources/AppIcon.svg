@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E46"/>
+      <stop offset="52%" stop-color="#1E5EFF"/>
+      <stop offset="100%" stop-color="#1CC5DC"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#66F0FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1E5EFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="micBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2F1FF"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#071230" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed gradient background -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+  <circle cx="512" cy="450" r="460" fill="url(#glowGrad)"/>
+
+  <!-- Signal / wireless voice-bridge arcs (left & right) -->
+  <g fill="none" stroke-linecap="round" filter="url(#softShadow)">
+    <!-- Inner arcs -->
+    <path d="M 326 330 A 210 210 0 0 0 326 550" stroke="#A6F6FF" stroke-opacity="0.88" stroke-width="26"/>
+    <path d="M 698 330 A 210 210 0 0 1 698 550" stroke="#A6F6FF" stroke-opacity="0.88" stroke-width="26"/>
+    <!-- Outer arcs -->
+    <path d="M 244 260 A 315 315 0 0 0 244 620" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="24"/>
+    <path d="M 780 260 A 315 315 0 0 1 780 620" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="24"/>
+  </g>
+
+  <!-- Studio Microphone -->
+  <g filter="url(#softShadow)">
+    <!-- Capsule -->
+    <rect x="424" y="218" width="176" height="316" rx="88" fill="url(#micBodyGrad)"/>
+    <!-- Subtle grille bars -->
+    <rect x="466" y="302" width="92" height="14" rx="7" fill="#1E5EFF" fill-opacity="0.22"/>
+    <rect x="466" y="346" width="92" height="14" rx="7" fill="#1E5EFF" fill-opacity="0.22"/>
+    <rect x="466" y="390" width="92" height="14" rx="7" fill="#1E5EFF" fill-opacity="0.22"/>
+
+    <!-- Cradle U-arm -->
+    <path d="M 366 440 A 146 146 0 0 0 658 440" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+
+    <!-- Stand stem & base -->
+    <line x1="512" y1="586" x2="512" y2="722" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+    <line x1="408" y1="734" x2="616" y2="734" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  </g>
+</svg>

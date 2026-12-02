@@ -40,6 +40,7 @@ def main() -> None:
     mac_support_files = [
         "MacApp/Info.plist",
         "MacApp/VoiceBridgeMac.entitlements",
+        "MacApp/Assets.xcassets",
     ]
 
     ios_sources = [
@@ -54,6 +55,7 @@ def main() -> None:
 
     ios_support_files = [
         "iOSApp/Info.plist",
+        "iOSApp/Assets.xcassets",
     ]
 
     driver_files = [
@@ -66,6 +68,10 @@ def main() -> None:
         "Config/Local.xcconfig.example",
     ]
 
+    resource_files = [
+        "Resources/AppIcon.svg",
+    ]
+
     # Object IDs
     ids = {
         "project": make_id("project"),
@@ -75,6 +81,7 @@ def main() -> None:
         "iosGroup": make_id("iosGroup"),
         "driverGroup": make_id("driverGroup"),
         "configGroup": make_id("configGroup"),
+        "resourcesGroup": make_id("resourcesGroup"),
         "packagesGroup": make_id("packagesGroup"),
         "sharedPkgRef": make_id("sharedPkgRef"),
         "sharedPkgFolderRef": make_id("sharedPkgFolderRef"),
@@ -107,12 +114,14 @@ def main() -> None:
     file_refs = {}
     build_files = {}
 
-    for path in mac_sources + mac_support_files + ios_sources + ios_support_files + driver_files + config_files:
+    for path in mac_sources + mac_support_files + ios_sources + ios_support_files + driver_files + config_files + resource_files:
         file_refs[path] = make_id(f"fileref:{path}")
     for path in mac_sources:
         build_files[("mac", path)] = make_id(f"buildfile:mac:{path}")
     for path in ios_sources:
         build_files[("ios", path)] = make_id(f"buildfile:ios:{path}")
+    build_files[("mac_res", "MacApp/Assets.xcassets")] = make_id("buildfile:mac_res:MacApp/Assets.xcassets")
+    build_files[("ios_res", "iOSApp/Assets.xcassets")] = make_id("buildfile:ios_res:iOSApp/Assets.xcassets")
 
     def file_type(path: str) -> str:
         if path.endswith(".swift"):
@@ -125,6 +134,8 @@ def main() -> None:
             return "text.plist.entitlements"
         if path.endswith(".xcconfig"):
             return "text.xcconfig"
+        if path.endswith(".xcassets"):
+            return "folder.assetcatalog"
         return "text"
 
     lines = ["// !$*UTF8*$!", "{", "\tarchiveVersion = 1;", "\tclasses = {", "\t};", "\tobjectVersion = 56;", "\tobjects = {"]
@@ -141,6 +152,8 @@ def main() -> None:
         fr_id = file_refs[path]
         name = Path(path).name
         lines.append(f"\t\t{bf_id} /* {name} in Sources */ = {{isa = PBXBuildFile; fileRef = {fr_id} /* {name} */; }};")
+    lines.append(f"\t\t{build_files[('mac_res', 'MacApp/Assets.xcassets')]} /* Assets.xcassets in Resources */ = {{isa = PBXBuildFile; fileRef = {file_refs['MacApp/Assets.xcassets']} /* Assets.xcassets */; }};")
+    lines.append(f"\t\t{build_files[('ios_res', 'iOSApp/Assets.xcassets')]} /* Assets.xcassets in Resources */ = {{isa = PBXBuildFile; fileRef = {file_refs['iOSApp/Assets.xcassets']} /* Assets.xcassets */; }};")
     lines.append(f"\t\t{ids['macSharedFrameworkBuild']} /* VoiceBridgeShared in Frameworks */ = {{isa = PBXBuildFile; productRef = {ids['macSharedDep']} /* VoiceBridgeShared */; }};")
     lines.append(f"\t\t{ids['iosSharedFrameworkBuild']} /* VoiceBridgeShared in Frameworks */ = {{isa = PBXBuildFile; productRef = {ids['iosSharedDep']} /* VoiceBridgeShared */; }};")
     lines.append("/* End PBXBuildFile section */")
@@ -150,7 +163,7 @@ def main() -> None:
     lines.append(f"\t\t{ids['macProduct']} /* VoiceBridgeMac.app */ = {{isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceBridgeMac.app; sourceTree = BUILT_PRODUCTS_DIR; }};")
     lines.append(f"\t\t{ids['iosProduct']} /* VoiceBridgeiOS.app */ = {{isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceBridgeiOS.app; sourceTree = BUILT_PRODUCTS_DIR; }};")
     lines.append(f"\t\t{ids['sharedPkgFolderRef']} /* VoiceBridgeShared */ = {{isa = PBXFileReference; lastKnownFileType = wrapper; name = VoiceBridgeShared; path = Packages/VoiceBridgeShared; sourceTree = \"<group>\"; }};")
-    for path in mac_sources + mac_support_files + ios_sources + ios_support_files + driver_files + config_files:
+    for path in mac_sources + mac_support_files + ios_sources + ios_support_files + driver_files + config_files + resource_files:
         fr_id = file_refs[path]
         name = Path(path).name
         ft = file_type(path)
@@ -186,6 +199,7 @@ def main() -> None:
     lines.append(f"\t\t\t\t{ids['iosGroup']} /* iOSApp */,")
     lines.append(f"\t\t\t\t{ids['driverGroup']} /* Driver */,")
     lines.append(f"\t\t\t\t{ids['configGroup']} /* Config */,")
+    lines.append(f"\t\t\t\t{ids['resourcesGroup']} /* Resources */,")
     lines.append(f"\t\t\t\t{ids['packagesGroup']} /* Packages */,")
     lines.append(f"\t\t\t\t{ids['productsGroup']} /* Products */,")
     lines.append("\t\t\t);")
@@ -207,6 +221,7 @@ def main() -> None:
     emit_group(ids["iosGroup"], "iOSApp", ios_sources + ios_support_files)
     emit_group(ids["driverGroup"], "Driver", driver_files)
     emit_group(ids["configGroup"], "Config", config_files)
+    emit_group(ids["resourcesGroup"], "Resources", resource_files)
 
     lines.append(f"\t\t{ids['packagesGroup']} /* Packages */ = {{")
     lines.append("\t\t\tisa = PBXGroup;")
@@ -300,13 +315,22 @@ def main() -> None:
 
     # PBXResourcesBuildPhase
     lines.append("\n/* Begin PBXResourcesBuildPhase section */")
-    for phase_key in ("macResourcesPhase", "iosResourcesPhase"):
-        lines.append(f"\t\t{ids[phase_key]} /* Resources */ = {{")
-        lines.append("\t\t\tisa = PBXResourcesBuildPhase;")
-        lines.append("\t\t\tbuildActionMask = 2147483647;")
-        lines.append("\t\t\tfiles = ();")
-        lines.append("\t\t\trunOnlyForDeploymentPostprocessing = 0;")
-        lines.append("\t\t};")
+    lines.append(f"\t\t{ids['macResourcesPhase']} /* Resources */ = {{")
+    lines.append("\t\t\tisa = PBXResourcesBuildPhase;")
+    lines.append("\t\t\tbuildActionMask = 2147483647;")
+    lines.append("\t\t\tfiles = (")
+    lines.append(f"\t\t\t\t{build_files[('mac_res', 'MacApp/Assets.xcassets')]} /* Assets.xcassets in Resources */,")
+    lines.append("\t\t\t);")
+    lines.append("\t\t\trunOnlyForDeploymentPostprocessing = 0;")
+    lines.append("\t\t};")
+    lines.append(f"\t\t{ids['iosResourcesPhase']} /* Resources */ = {{")
+    lines.append("\t\t\tisa = PBXResourcesBuildPhase;")
+    lines.append("\t\t\tbuildActionMask = 2147483647;")
+    lines.append("\t\t\tfiles = (")
+    lines.append(f"\t\t\t\t{build_files[('ios_res', 'iOSApp/Assets.xcassets')]} /* Assets.xcassets in Resources */,")
+    lines.append("\t\t\t);")
+    lines.append("\t\t\trunOnlyForDeploymentPostprocessing = 0;")
+    lines.append("\t\t};")
     lines.append("/* End PBXResourcesBuildPhase section */")
 
     # PBXShellScriptBuildPhase
@@ -391,6 +415,7 @@ def main() -> None:
         lines.append(f"\t\t\tbaseConfigurationReference = {base_xcconfig_ref} /* Base.xcconfig */;")
         lines.append("\t\t\tbuildSettings = {")
         lines.append("\t\t\t\tARCHS = arm64;")
+        lines.append("\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;")
         lines.append("\t\t\t\tCODE_SIGN_ENTITLEMENTS = MacApp/VoiceBridgeMac.entitlements;")
         lines.append("\t\t\t\tCODE_SIGN_STYLE = Automatic;")
         lines.append("\t\t\t\tCOMBINE_HIDPI_IMAGES = YES;")
@@ -415,6 +440,7 @@ def main() -> None:
         lines.append("\t\t\tisa = XCBuildConfiguration;")
         lines.append(f"\t\t\tbaseConfigurationReference = {base_xcconfig_ref} /* Base.xcconfig */;")
         lines.append("\t\t\tbuildSettings = {")
+        lines.append("\t\t\t\tASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;")
         lines.append("\t\t\t\tCODE_SIGN_STYLE = Automatic;")
         lines.append("\t\t\t\tCURRENT_PROJECT_VERSION = 1;")
         lines.append("\t\t\t\tDEVELOPMENT_TEAM = \"$(VOICEBRIDGE_TEAM_ID)\";")
