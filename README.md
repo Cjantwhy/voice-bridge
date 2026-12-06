@@ -49,6 +49,18 @@ cp Config/Local.xcconfig.example Config/Local.xcconfig
 
 > 若使用免费个人 Apple ID 签名，每 7 天需要在 Xcode 重新点击一次运行以续签；若有付费开发者账号则为 1 年有效期。
 
+#### 旧设备 / 越狱设备（如 iOS 16 的 iPhone 8 Plus）
+
+新版 Xcode 已无法直接部署到 iOS 16 设备。若手机已越狱（如 palera1n）并在 Sileo 中装有 **AppSync Unified**，可用 USB 连接后运行：
+
+```bash
+./Scripts/install-ios-jailbroken.sh            # 编译、ldid 伪签名、安装并启动
+./Scripts/install-ios-jailbroken.sh --udid <UDID>   # 连接多台设备时指定
+./Scripts/install-ios-jailbroken.sh --ipa-only     # 只生成 build/ios-jailbroken/VoiceBridgeiOS.ipa（可用 TrollStore 安装）
+```
+
+依赖：`brew install ldid`、`pipx install pymobiledevice3`。伪签名安装不会 7 天过期。
+
 ---
 
 ## 卸载虚拟麦克风驱动
