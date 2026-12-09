@@ -104,4 +104,77 @@ final class VoiceBridgeSharedTests: XCTestCase {
         XCTAssertFalse(ring.readFloat32(into: &out, count: 64))
         XCTAssertEqual(ring.underrunCount, 1)
     }
+
+    func testAudioRingBufferPrefillWaitsForRequestedReadCount() {
+        let ring = AudioRingBuffer(capacity: 2048, targetPrefillFrames: 480, maxBufferedFrames: 1920)
+        let packet = [Int16](repeating: 16384, count: 480)
+        packet.withUnsafeBufferPointer { _ = ring.writeInt16($0) }
+
+        var out = [Float](repeating: 1.0, count: 512)
+        // Must stay in prefill instead of triggering an immediate underrun wipe
+        XCTAssertFalse(ring.readFloat32(into: &out, count: 512))
+        XCTAssertEqual(ring.underrunCount, 0)
+        XCTAssertEqual(ring.bufferedFrames, 480)
+        XCTAssertTrue(out.allSatisfy { $0 == 0.0 })
+
+        packet.withUnsafeBufferPointer { _ = ring.writeInt16($0) }
+        XCTAssertTrue(ring.readFloat32(into: &out, count: 512))
+        XCTAssertEqual(ring.underrunCount, 0)
+        XCTAssertEqual(ring.bufferedFrames, 448)
+        XCTAssertEqual(out[0], 0.5, accuracy: 0.001)
+        XCTAssertEqual(out[511], 0.5, accuracy: 0.001)
+    }
+
+    func testAudioRingBufferPartialUnderrunPreservesAvailableSamples() {
+        let ring = AudioRingBuffer(capacity: 2048, targetPrefillFrames: 512, maxBufferedFrames: 1920)
+        let first = [Int16](repeating: 16384, count: 712)
+        first.withUnsafeBufferPointer { _ = ring.writeInt16($0) }
+
+        var out = [Float](repeating: 0.0, count: 512)
+        XCTAssertTrue(ring.readFloat32(into: &out, count: 512))
+        XCTAssertEqual(ring.bufferedFrames, 200)
+
+        // Read 512 when only 200 remain: returns false + increments underrunCount,
+        // preserves first 168 samples, fades out last 32, and zero-pads the rest.
+        XCTAssertFalse(ring.readFloat32(into: &out, count: 512))
+        XCTAssertEqual(ring.underrunCount, 1)
+        XCTAssertEqual(ring.bufferedFrames, 0)
+        XCTAssertEqual(out[0], 0.5, accuracy: 0.001)
+        XCTAssertEqual(out[167], 0.5, accuracy: 0.001)
+        XCTAssertGreaterThan(out[168], out[199])
+        XCTAssertEqual(out[199], 0.0, accuracy: 0.0001)
+        XCTAssertTrue(out[200..<512].allSatisfy { $0 == 0.0 })
+    }
+
+    func testAudioRingBufferUSBStreamingBurstStability() {
+        let ring = AudioRingBuffer(capacity: AudioRingBuffer.defaultCapacity, targetPrefillFrames: 2400, maxBufferedFrames: 6400)
+        let packet = [Int16](repeating: 8192, count: 480)
+        var out = [Float](repeating: 0.0, count: 512)
+
+        // Simulate 5 seconds at 48 kHz: iPhone tap bursts (4 x 480 = 1920 frames every 40ms)
+        // vs CoreAudio 512-frame reads (~10.67ms).
+        var readAcc = 0
+        var startedReading = false
+        for ms in 0..<5000 {
+            if ms % 40 == 0 {
+                for _ in 0..<4 {
+                    packet.withUnsafeBufferPointer { _ = ring.writeInt16($0) }
+                }
+            }
+            readAcc += 48
+            while readAcc >= 512 {
+                readAcc -= 512
+                let ok = ring.readFloat32(into: &out, count: 512)
+                if ok {
+                    startedReading = true
+                    XCTAssertEqual(out[0], 0.25, accuracy: 0.001)
+                    XCTAssertEqual(out[511], 0.25, accuracy: 0.001)
+                } else {
+                    XCTAssertFalse(startedReading, "Unexpected underrun once stream started at ms=\(ms)")
+                }
+            }
+        }
+        XCTAssertTrue(startedReading)
+        XCTAssertEqual(ring.underrunCount, 0)
+    }
 }

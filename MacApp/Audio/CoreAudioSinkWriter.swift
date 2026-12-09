@@ -5,8 +5,8 @@ import VoiceBridgeShared
 final class CoreAudioSinkWriter: @unchecked Sendable {
     private let ringBuffer = AudioRingBuffer(
         capacity: AudioRingBuffer.defaultCapacity,
-        targetPrefillFrames: 1440,
-        maxBufferedFrames: 4800
+        targetPrefillFrames: 2400,
+        maxBufferedFrames: 6400
     )
 
     private var sinkDeviceID: AudioObjectID = kAudioObjectUnknown
@@ -74,9 +74,9 @@ final class CoreAudioSinkWriter: @unchecked Sendable {
     func configureLatency(for transport: TransportKind) {
         switch transport {
         case .usb:
-            ringBuffer.configureLatency(targetPrefillFrames: 480, maxBufferedFrames: 2880)
+            ringBuffer.configureLatency(targetPrefillFrames: 2400, maxBufferedFrames: 6400)
         case .wifi:
-            ringBuffer.configureLatency(targetPrefillFrames: 1440, maxBufferedFrames: 4800)
+            ringBuffer.configureLatency(targetPrefillFrames: 3360, maxBufferedFrames: 8160)
         }
     }
 

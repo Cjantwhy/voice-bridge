@@ -87,7 +87,7 @@ public final class AudioRingBuffer: @unchecked Sendable {
         }
 
         if isPrefilling && count >= _targetPrefillFrames {
-            isPrefilling = false
+            // Keep isPrefilling gate enforced in readFloat32 against max(_targetPrefillFrames, requestedCount)
         }
 
         os_unfair_lock_unlock(&lock)
@@ -113,8 +113,9 @@ public final class AudioRingBuffer: @unchecked Sendable {
 
         os_unfair_lock_lock(&lock)
 
+        let requiredPrefill = min(max(_targetPrefillFrames, requestedCount), capacity)
         if isPrefilling {
-            if count >= _targetPrefillFrames {
+            if count >= requiredPrefill {
                 isPrefilling = false
             } else {
                 os_unfair_lock_unlock(&lock)
@@ -127,13 +128,25 @@ public final class AudioRingBuffer: @unchecked Sendable {
 
         guard count >= requestedCount else {
             _underrunCount += 1
-            readIndex = writeIndex
-            count = 0
-            isPrefilling = true
-            os_unfair_lock_unlock(&lock)
-            for i in 0..<requestedCount {
+            let available = count
+            for i in 0..<available {
+                dest[i] = storage[readIndex]
+                readIndex = (readIndex + 1) % capacity
+            }
+            if available > 0 {
+                let fadeCount = min(available, 32)
+                let fadeStart = available - fadeCount
+                for k in 0..<fadeCount {
+                    dest[fadeStart + k] *= Float(fadeCount - 1 - k) / Float(fadeCount)
+                }
+            }
+            for i in available..<requestedCount {
                 dest[i] = 0
             }
+            readIndex = writeIndex
+            count = 0
+            isPrefilling = _targetPrefillFrames > 0
+            os_unfair_lock_unlock(&lock)
             return false
         }
 

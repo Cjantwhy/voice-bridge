@@ -27,8 +27,8 @@
 
 #define RING_CAPACITY           32768
 #define RING_MASK               (RING_CAPACITY - 1)
-#define MAX_RING_LAG_FRAMES     4096
-#define RESYNC_RING_LAG_FRAMES  1024
+#define MAX_RING_LAG_FRAMES     6144
+#define RESYNC_RING_LAG_FRAMES  1536
 #define STALE_WRITE_NS          150000000ULL // 150ms
 
 enum {
@@ -66,7 +66,8 @@ typedef struct {
 
 static float gRingBuffer[RING_CAPACITY];
 static _Atomic uint64_t gWriteIndex = 0;
-static uint64_t gReadIndex = 0; // Only accessed by Mic ReadInput IO thread
+static uint64_t gReadIndex = 0; // Only accessed by Mic ReadInput IO thread (and StartIO when micIOClientCount == 0)
+static bool gMicPrefilling = true; // Only accessed by Mic ReadInput IO thread (and StartIO when micIOClientCount == 0)
 static _Atomic uint64_t gLastWriteHostTime = 0;
 static _Atomic int32_t gSinkRunning = 0;
 
@@ -225,6 +226,7 @@ static OSStatus STDMETHODCALLTYPE Driver_Initialize(AudioServerPlugInDriverRef i
     memset(gRingBuffer, 0, sizeof(gRingBuffer));
     atomic_store(&gWriteIndex, 0);
     gReadIndex = 0;
+    gMicPrefilling = true;
     atomic_store(&gLastWriteHostTime, 0);
     atomic_store(&gSinkRunning, 0);
 
@@ -868,7 +870,16 @@ static OSStatus STDMETHODCALLTYPE Driver_StartIO(
             gDriverState.micAnchorHostTime = now;
             gDriverState.micClockSeed += 1;
             uint64_t w = atomic_load_explicit(&gWriteIndex, memory_order_acquire);
-            gReadIndex = w;
+            int32_t sinkRunning = atomic_load_explicit(&gSinkRunning, memory_order_acquire);
+            uint64_t lastWrite = atomic_load_explicit(&gLastWriteHostTime, memory_order_relaxed);
+            Boolean sinkFresh = sinkRunning && (now <= lastWrite || (now - lastWrite) <= gDriverState.staleWriteHostTicks);
+            if (sinkFresh && w >= RESYNC_RING_LAG_FRAMES) {
+                gReadIndex = w - RESYNC_RING_LAG_FRAMES;
+                gMicPrefilling = false;
+            } else {
+                gReadIndex = w;
+                gMicPrefilling = true;
+            }
         }
         gDriverState.micIOClientCount += 1;
     } else {
@@ -1035,6 +1046,7 @@ static OSStatus STDMETHODCALLTYPE Driver_DoIOOperation(
         if (!sinkRunning || (now > lastWrite && (now - lastWrite) > gDriverState.staleWriteHostTicks)) {
             memset(samples, 0, inIOBufferFrameSize * sizeof(float));
             gReadIndex = w;
+            gMicPrefilling = true;
             return kAudioHardwareNoError;
         }
 
@@ -1044,13 +1056,36 @@ static OSStatus STDMETHODCALLTYPE Driver_DoIOOperation(
             avail = RESYNC_RING_LAG_FRAMES;
         }
 
-        if (avail < inIOBufferFrameSize) {
-            memset(samples, 0, inIOBufferFrameSize * sizeof(float));
-        } else {
+        if (gMicPrefilling) {
+            uint64_t requiredPrefill = (inIOBufferFrameSize > RESYNC_RING_LAG_FRAMES)
+                ? inIOBufferFrameSize
+                : RESYNC_RING_LAG_FRAMES;
+            if (avail < requiredPrefill) {
+                memset(samples, 0, inIOBufferFrameSize * sizeof(float));
+                return kAudioHardwareNoError;
+            }
+            gMicPrefilling = false;
+        }
+
+        if (avail >= inIOBufferFrameSize) {
             for (UInt32 i = 0; i < inIOBufferFrameSize; ++i) {
                 samples[i] = gRingBuffer[(gReadIndex + i) & RING_MASK];
             }
             gReadIndex += inIOBufferFrameSize;
+        } else {
+            for (UInt32 i = 0; i < avail; ++i) {
+                samples[i] = gRingBuffer[(gReadIndex + i) & RING_MASK];
+            }
+            if (avail > 0) {
+                UInt32 fadeCount = (avail < 32) ? (UInt32)avail : 32;
+                UInt32 fadeStart = (UInt32)avail - fadeCount;
+                for (UInt32 k = 0; k < fadeCount; ++k) {
+                    samples[fadeStart + k] *= (float)(fadeCount - 1 - k) / (float)fadeCount;
+                }
+            }
+            memset(samples + avail, 0, (inIOBufferFrameSize - avail) * sizeof(float));
+            gReadIndex += avail;
+            gMicPrefilling = true;
         }
         return kAudioHardwareNoError;
     }
